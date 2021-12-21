@@ -3,7 +3,11 @@ Documenting the steps used for the pulshe project - We will extract information 
 # Code:
 1. python3
 2. Runs in virtual environment
-
+3. Packages installed in the virtual environment
+    + requests - For downloading files from web server
+    + pandas - Working with spreadsheets
+    + openpyxl - Opening .xlsx and .xlsm spreadsheets
+    + xlrd - Opening .xls spreadsheet
 
 # CDR:
 1. Data is available using rest interface from within RAL domain
