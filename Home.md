@@ -22,3 +22,13 @@ Documenting the steps used for the pulshe project - We will extract information 
     + Surname
 5. Only the first occurrence of the person in the spreadsheet will be used. Uniqueness is determined by email ID
     + Check the code for errors checked for
+6. Note - email is not available in SHE / Totara spreadsheets. So, for now "Forname Surname" is used as unique identifier.
+    + This can be switched within the code, but may need fixing in a few places.
+
+# SHE.
+1. Data comes as a spreadsheet from Maurits Van Grinten
+2. Data scraped using pandas + xlrd
+
+# Totara.
+1. Data comes as csv file from lmsweb (downloading as excel hangs the system!)
+2. Scraped using pandas
