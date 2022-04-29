@@ -1,0 +1,62 @@
+staff_training.py
+   Class that is at the heart of this project.
+   Defines a "Staff Member"
+     Contains all the staff members of the department
+     Also contains the training information of each staff member
+
+generateTrainings.sh.
+   Steering programme to run the pulshe project
+   1. Create virtual environment if it does not exist.
+   2. Activate virtual environment
+   3. Call stafflist.py
+
+stafflist.py, argument : configuration.py
+   In turn obtain and process the different sources of data
+   Generate and write the outputs as needed
+   configuration.py : python configuration setting essential
+     parameters for the pulshe project. Specifically, look only
+     for a specific set of trainings that are considered "mandatory"
+     by Maurits.
+
+writeOutData.py
+   Write out trainings as html files in specified directories
+
+organogram.py
+   Create the organogram of the department, by ldap query of CDR.
+   Write it out as json file
+
+----------------------------------------------------------
+
+generateTrainings.sh
+|
+stafflist.py
+|
+|  + get_files - Get the information from CDR for the department
+|       using the REST interface.
+|       Return to stafflist.py
+|  + makeOrganogram
+|  + staff_training - Create the list of staff in the department,
+|       initialise their trainings
+|       Clean up downloaded file
+|||
+|  + get_files - Get the information from SHE for the department
+|       Currently, just copies it from a different path. Can be made
+|          to get from a different loation if needed / accessible
+|          File comes once in a while from Maurits
+|       Return to stafflist.py
+|  + staff_training - For each staff, add the list of trainings and
+|       their status from SHE spreadsheet. Make sure that the dates
+|       are parse-able by dateutil.parser
+|       Clean up downloaded file
+|||
+|  + get_files - Get the information from Totara for the department
+|       Currently, just copies it from a different path. Can be made
+|          to get from a different loation if needed / accessible
+|       File currently downloaded once-a-week by Raja from Totara
+|       Return to stafflist.py
+|  + staff_training - For each staff, add the list of trainings and
+|       their status from SHE spreadsheet. Make sure that the dates
+|       are parse-able by dateutil.parser
+|       Clean up downloaded file
+|||
+|  + writeOutData.py
