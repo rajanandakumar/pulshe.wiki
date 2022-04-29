@@ -28,7 +28,10 @@ Documenting the steps used for the pulshe project - We will extract information 
 # SHE.
 1. Data comes as a spreadsheet from Maurits Van Grinten
 2. Data scraped using pandas + xlrd
+3. Use dateutil.parser to make sure that the dates are correctly saved.
 
 # Totara.
 1. Data comes as csv file from lmsweb (downloading as excel hangs the system!)
 2. Scraped using pandas
+3. 3. Use dateutil.parser to make sure that the trainings are correctly updated - make sure only the status from the latest date is saved.
+
